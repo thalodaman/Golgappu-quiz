@@ -1,0 +1,558 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Meri Rasmalai ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@14.1.0/dist/twemoji.min.js" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --primary: #ff4b81;
+            --accent: #8a2be2;
+            --bg-gradient: linear-gradient(-45deg, #1a0b2e, #311042, #4a154b, #12061c);
+            --glass-bg: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-glow: rgba(255, 75, 129, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            color: #ffffff;
+            perspective: 1000px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        img.emoji {
+            height: 1.2em;
+            width: 1.2em;
+            margin-left: 6px;
+            vertical-align: -0.15em;
+            display: inline-block;
+        }
+
+        #particle-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp 6s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% {
+                transform: translateY(-10vh) scale(1) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .wrapper {
+            width: 90%;
+            max-width: 520px;
+            position: relative;
+            z-index: 10;
+            padding: 20px 0;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 40px 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), 
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                        0 0 40px var(--glass-glow);
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateZ(0);
+        }
+
+        .screen {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px) scale(0.98);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .screen.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        h1.title {
+            font-weight: 800;
+            font-size: 2rem;
+            line-height: 1.3;
+            background: linear-gradient(135deg, #fff 30%, #ff8da1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            letter-spacing: -0.3px;
+        }
+
+        h1.cursive {
+            font-family: 'Pacifico', cursive;
+            font-weight: 400;
+            -webkit-text-fill-color: initial;
+            background: linear-gradient(45deg, #ff4b81, #ffcd3c, #ff8da1, #8a2be2);
+            background-size: 300% 300%;
+            animation: shineText 4s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 30px rgba(255, 75, 129, 0.2);
+        }
+
+        @keyframes shineText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .subtitle {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 35px;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            border-radius: 10px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 12px var(--primary);
+        }
+
+        .counter {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .question-text {
+            font-size: 1.35rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 30px;
+            color: #ffffff;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), #e03265);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 75, 129, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 75, 129, 0.6);
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            padding: 166px 22px;
+            padding: 16px 22px;
+            border-radius: 18px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 1.05rem;
+            font-weight: 400;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary);
+            transform: scale(1.015);
+            box-shadow: 0 0 20px rgba(255, 75, 129, 0.15);
+        }
+
+        .option-card img.emoji {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .option-card:hover img.emoji {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .photo-wrapper {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(135deg, var(--primary), var(--accent), #ffcd3c);
+            box-shadow: 0 0 40px rgba(255, 75, 129, 0.6);
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .photo-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -6px; left: -6px; right: -6px; bottom: -6px;
+            border-radius: 50%;
+            background: inherit;
+            filter: blur(10px);
+            opacity: 0.5;
+            z-index: -1;
+            animation: pulseGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(0.97); opacity: 0.4; }
+            100% { transform: scale(1.03); opacity: 0.7; }
+        }
+
+        .final-screen.active .photo-wrapper {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .photo-container {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #2a113b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .final-message {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: all 0.8s ease 0.3s;
+        }
+
+        .final-screen.active .final-message {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .love-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 75, 129, 0.12);
+            border: 1px solid rgba(255, 75, 129, 0.25);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #ff8da1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: bounceSoft 2s infinite;
+        }
+
+        @keyframes bounceSoft {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .signature {
+            margin-top: 35px;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.55);
+            font-weight: 400;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 480px) {
+            .card { padding: 35px 20px; border-radius: 24px; }
+            h1.title { font-size: 1.65rem; }
+            h1.cursive { font-size: 2.1rem; }
+            .question-text { font-size: 1.15rem; }
+            .option-card { font-size: 0.95rem; padding: 14px 18px; }
+            .photo-wrapper { width: 150px; height: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particle-container"></div>
+
+    <div class="wrapper">
+        <div class="card">
+            
+            <div id="screen-welcome" class="screen active">
+                <h1 class="title">🎂 MERI RASMALAI KUCH JAWAB DENA 🎂</h1>
+                <p class="subtitle">Warning: Har answer ke baad tum aur zyada cute lagogi 😌❤️</p>
+                <button class="btn" onclick="startQuiz()">Start Quiz ✨</button>
+            </div>
+
+            <div id="screen-quiz" class="screen">
+                <div class="counter" id="question-counter">Question 1 of 30</div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <div class="question-text" id="question-text">Question template text?</div>
+                <div class="options-grid" id="options-container"></div>
+            </div>
+
+            <div id="screen-final" class="screen final-screen">
+                <div class="photo-wrapper">
+                    <div class="photo-container">
+                        <!-- Yahan image.jpg ki jagah uski real photo lagana -->
+                        <img src="image.jpg" alt="❤️">
+                    </div>
+                </div>
+                <div class="final-message">
+                    <div class="love-badge">🔒 Locked For Life Time 💖</div>
+                    <h1 class="title cursive">🎉 Happy Birthday Meri Golgappu ❤️</h1>
+                    <p class="subtitle" style="margin-bottom: 20px; font-weight: 400;">
+                        Tu jo bhi option choose kare, Main to hamesha tujhe hi choose karta hoon. 💖
+                    </p>
+                    <p class="subtitle" style="color: #ff8da1; font-weight: 500; font-size: 1.1rem;">
+                        I Hate You So Much... Forever & Ever 😘❤️
+                    </p>
+                    <div class="signature">— Tumhara Permanent Headache 💜</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            { q: "Kaun zyada nakhre dikhata hai?", options: ["Tum (Obviously) 🙄", "Main (Kabhi nahi) 😇", "Dono hi barabar 🤝", "Hume international award milna chahiye 🏆"] },
+            { q: "Agar hum ghumne jayein toh pehli cheez kya khaogi?", options: ["Gol gappe / Chaat 😋", "Ice cream / Waffles 🍦", "Pizza / Burgers 🍕", "Jo tum khilado (Aww...) 🥰"] },
+            { q: "Mera gussa hona kaisa lagta hai?", options: ["Cute lagte ho 🥺", "Dar lagta hai thoda 🫣", "Main toh has deti hoon 😂", "Farak hi nahi padta mereko 😑"] },
+            { q: "Humaari sabse best memory kaunsi hai?", options: ["Pehli mulaqat 🌹", "Late night lambi baatein 🌌", "Woh gusse wali fights 😤", "Saari ki saari memories hi best hain 💖"] },
+            { q: "Tumhe mera kaunsa avatar zyada pasand hai?", options: ["Romantic wala 🥰", "Possessive wala 🤨", "Chidhane wala / Teasing 😜", "Care karne wala regular roop 🫂"] },
+            { q: "Agar main tumhari fav chocolate chura loon?", options: ["Doosri mangwaungi tumse 🍫", "Maarungi pakad ke 🥊", "Khaane dungi thodi si 🤏", "Breakup ka soch sakti hoon 🚫"] },
+            { q: "Main tumhare liye kya hoon?", options: ["Mera bacha / Baby 👶", "Mera permanent headache 🤕", "Mera sabse achha dost 🤝", "Mere life ka sabse bada blessing ✨"] },
+            { q: "Jab tumhara mood kharab hota hai, tab kya chahiye hota hai?", options: ["Tumhara thoda sa attention 👀", "Lambi waali tight hug 🫂", "Ekdum shaanti aur sukoon 🤫", "Bina wajah tumpe chillana 🗣️"] },
+            { q: "Hum dono me se zyada akalmand kaun hai?", options: ["Main (No doubts) 🧠", "Tum (Kabhi kabhi) 🤓", "Dono hi cartoon hain 🤡", "Akalmand kya hota hai? Hum toh pyare hain 🌸"] },
+            { q: "Mera kaunsa shauk tumko sabse ajeeb lagta hai?", options: ["Bikes / Gadgets ka shauk 🏍️", "Der tak sone ka ya game khelne ka 🎮", "Tumhe har choti baat pe chidhane ka 🤪", "Saare hi shauk normal hain tumhare 👍"] },
+            { q: "Kaun zyada romantic hai?", options: ["Main hoon real romantic 🙋‍♀️", "Tum bante ho par ho nahi 🤥", "Dono hi bas filmy hain 🎬", "Humara romance hi unique hai 🪐"] },
+            { q: "Agar main raat ko 2 baje call karoon?", options: ["Gusse me kaat dogi 📴", "Uthake bologo 'kya hua baby?' 🥺", "Soti rahungi pata hi nahi chalega 😴", "Chatting shuru kar denge 💬"] },
+            { q: "Tumhe mera smile karna kaisa lagta hai?", options: ["Dil khush ho jata hai ✨", "Acha lagta hai bohot 🥰", "Thoda shararati lagta hai 😏", "Line mat maaro merepe 😂"] },
+            { q: "Humaari ladaai hone par pehle manaane kaun aata hai?", options: ["Hamesha tum hi aate ho 🏃‍♂️", "Main thoda try karti hoon 👉👈", "Dono ego leke baithe rehte hain 😤", "Situation khud hi thik ho jaati hai 🪄"] },
+            { q: "Tumhe mujhpe sabse zyada pyaar kab aata hai?", options: ["Jab care dikhate ho 🫂", "Jab baal thik karte ho ya dekhte ho 👀", "Jab chupchaap meri baatein sunte ho 🎧", "Har second hi aata rehta hai ♾️"] },
+            { q: "Mera kaunsa gussa tum asaani se jhel leti ho?", options: ["Fake gussa chidhane wala 😜", "Possessive wala gussa 😡", "Jab main sach me serious hota hoon 😳", "Main toh koi bhi gussa nahi jhalti 💅"] },
+            { q: "Hum dono me se zyada ziddi kaun hai?", options: ["Main thodi ziddi hoon 🦖", "Tum zidd ki dukaan ho 🏪", "Dono hi extreme ziddi hain 🧨", "Koi bhi nahi, hum toh sweet hain 🍬"] },
+            { q: "Kya tum mujhse kabhi bore hoti ho?", options: ["Kabhi nahi! Impossible 🌌", "Haan jag tum so jaate ho 🛌", "Thoda sa jag khadoos bante ho 😐", "Bore hone ka time hi kahaan milta hai 🤷‍♀️"] },
+            { q: "Mere baare me sabse achhi cheez kya lagti hai?", options: ["Tumhara pure heart 🤍", "Mera dhyan rakhna 🫂", "Mujhe hasana hamesha 🤣", "Sab kuch hi perfect lagta hai 💎"] },
+            { q: "Mera kaunsa dialouge sabse fav hai?", options: ["Jo main pyaar se bolta hoon ❤️", "Jo main gusse me bolta hoon ⚡", "Jo tum muh banake bolte ho 😗", "Saare dialouges hi filmi hain tumhare 🎬"] },
+            { q: "Hum dono ki jodi kaisi lagti hai?", options: ["Rab ne bana di jodi ✨", "Tom and Jerry jaisi 🐱", "Ekdum classy aur premium 👑", "Perfect partners in crime 🥷"] },
+            { q: "Agar hume ek poora din mile bina kisi distubance ke?", options: ["Bohot saari baatein aur walk 🚶‍♀️", "Movie binge watch karenge 🍿", "Sirf soenge sukoon se 💤", "Ghumne chalenge poora din 🚗"] },
+            { q: "Tumhe kya lagta hai, main abhi kya soch raha hoon?", options: ["Ki main kitni cute hoon 🤗", "Next question kya aane wala hai 🎯", "Ki tum mujhse kitna pyaar karte ho ❤️", "Kuch shararat soch rahe ho pakka 😏"] },
+            { q: "Mera gussa khatam karne ka best tareeqa?", options: ["Cute si smile dena 😁", "Ek sorry bol dena pyaar se 🥺", "Aapko hug kar lena 🫂", "Kuch acha khila dena 🍰"] },
+            { q: "Tumhara fav nick-name jo maine diya hai?", options: ["Rasmalai 🍮", "Golgappu 🍥", "Baby / Bacha 🧸", "Saare hi bohot cute hain 🥰"] },
+            { q: "Kya tum mere har nakhre uthane ko tayyar ho?", options: ["Haan life time ke liye 💍", "Nahi, tum mere uthaoge 🫵", "Dono ek doosre ke jhelenge 🤣", "Soch ke bataungi baad me 🗓️"] },
+            { q: "Main tumhare chehre par smile kaise laata hoon?", options: ["Apni ajeeb baaton se 🤪", "Pyaar se tareef karke 🌹", "Bas saamne aake ya text karke 📱", "Tumhara chehra hi kaafi hai 🫣"] },
+            { q: "Mere bina ek din rehna pade toh?", options: ["Bohot yaad aayegi 🥺", "Pagal ho jaungi ro ro ke 😭", "Thoda sukoon milega mujhe 😎", "Time hi nahi kategi bilkul ⏱️"] },
+            { q: "Kya tum maanti ho ki hum ek doosre ke liye perfect hain?", options: ["Haan 100% bilkul perfect 🧩", "Thode alag hain par bane ek hain ❤️", "Hume perfect hona nahi, bas saath rehna hai 🫂", "Isme koi shak hi nahi hai 🏹"] },
+            { q: "Last question: Aaj kiska birthday sabse special hone wala hai?", options: ["Mera! Kyunki tum saath ho 🤴", "Hum dono ka saath me 🎁", "Pure world ka sabse best din hai aaj 🌍", "Sirf aur sirf mera (The Queen) 👑"] }
+        ];
+
+        let currentQuestionIdx = 0;
+        const particleEmojis = ['❤️', '✨', '💖', '👑', '🎂', '🔮'];
+
+        function createParticles() {
+            const container = document.getElementById('particle-container');
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.innerText = particleEmojis[Math.floor(Math.random() * particleEmojis.length)];
+                    particle.style.left = Math.random() * 100 + 'vw';
+                    particle.style.fontSize = (Math.random() * 20 + 16) + 'px';
+                    particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                    container.appendChild(particle);
+                    particle.addEventListener('animationend', () => { particle.remove(); });
+                    twemoji.parse(container);
+                }, i * 300);
+            }
+        }
+
+        setInterval(() => {
+            if(document.querySelectorAll('.particle').length < 40) {
+                const container = document.getElementById('particle-container');
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.innerText = particleEmojis[Math.floor(Math.random() * particleEmojis.length)];
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.fontSize = (Math.random() * 20 + 14) + 'px';
+                particle.style.animationDuration = (Math.random() * 4 + 5) + 's';
+                container.appendChild(particle);
+                particle.addEventListener('animationend', () => { particle.remove(); });
+                twemoji.parse(container);
+            }
+        }, 600);
+
+        function startQuiz() {
+            transitionScreen('screen-welcome', 'screen-quiz');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const currentQuestion = quizData[currentQuestionIdx];
+            document.getElementById('question-counter').innerText = `Question ${currentQuestionIdx + 1} of 30`;
+            document.getElementById('progress-bar').style.width = `${((currentQuestionIdx + 1) / 30) * 100}%`;
+            document.getElementById('question-text').innerText = currentQuestion.q;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            currentQuestion.options.forEach(option => {
+                const optionBtn = document.createElement('div');
+                optionBtn.className = 'option-card';
+                optionBtn.innerText = option;
+                optionBtn.onclick = () => handleOptionClick();
+                optionsContainer.appendChild(optionBtn);
+            });
+            twemoji.parse(optionsContainer);
+        }
+
+        function handleOptionClick() {
+            if (currentQuestionIdx < 29) {
+                currentQuestionIdx++;
+                const quizScreen = document.getElementById('screen-quiz');
+                quizScreen.style.opacity = '0';
+                quizScreen.style.transform = 'translateY(-10px) scale(0.99)';
+                setTimeout(() => {
+                    loadQuestion();
+                    quizScreen.style.opacity = '1';
+                    quizScreen.style.transform = 'translateY(0) scale(1)';
+                }, 250);
+            } else {
+                showFinalSurprise();
+            }
+        }
+
+        function showFinalSurprise() {
+            transitionScreen('screen-quiz', 'screen-final');
+            triggerConfettiExplosion();
+        }
+
+        function transitionScreen(fromId, toId) {
+            const fromScreen = document.getElementById(fromId);
+            const toScreen = document.getElementById(toId);
+            fromScreen.style.opacity = '0';
+            fromScreen.style.transform = 'translateY(-20px) scale(0.95)';
+            setTimeout(() => {
+                fromScreen.classList.remove('active');
+                toScreen.classList.add('active');
+                toScreen.offsetHeight;
+                toScreen.style.opacity = '1';
+                toScreen.style.transform = 'translateY(0) scale(1)';
+                twemoji.parse(toScreen);
+            }, 400);
+        }
+
+        function triggerConfettiExplosion() {
+            const duration = 5 * 1000;
+            const end = Date.now() + duration;
+            (function frame() {
+                confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0, y: 0.8 }, colors: ['#ff4b81', '#8a2be2', '#ffcd3c'] });
+                confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1, y: 0.8 }, colors: ['#ff4b81', '#8a2be2', '#ffcd3c'] });
+                if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+            setTimeout(() => { confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 }, colors: ['#ff4b81', '#8a2be2', '#ffffff'] }); }, 400);
+            setTimeout(() => { confetti({ particleCount: 90, spread: 110, origin: { y: 0.6 }, colors: ['#ff8da1', '#ffcd3c'] }); }, 1000);
+        }
+
+        window.onload = () => {
+            createParticles();
+            twemoji.parse(document.body);
+        };
+    </script>
+</body>
+</html>
+
